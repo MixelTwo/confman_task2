@@ -1,0 +1,8 @@
+{
+    "package_name": "org.springframework.cloud:spring-cloud-starter-gateway",
+    "package_url": "./packages/",
+    "test_mode": true,
+    "version": "4.3.2",
+    "ascii_tree": false,
+    "filter": "boot"
+}

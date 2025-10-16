@@ -1,8 +1,8 @@
 {
-    "package_name": "org.springframework.cloud:spring-cloud-starter-gateway",
+    "package_name": "org.apache.commons:commons-lang3",
     "package_url": "./test/packages/",
     "test_mode": true,
-    "version": "4.3.2",
+    "version": "3.12.0",
     "ascii_tree": false,
-    "filter": "boot"
+    "filter": "jupiter"
 }

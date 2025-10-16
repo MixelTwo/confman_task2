@@ -5,7 +5,6 @@ import xml.etree.ElementTree as ET
 from config import Config
 
 _Packages: dict[str, "Package"] = {}
-_Load_order: list["Package"] = []
 SAVE_LOADED_PACKAGES = False
 
 
@@ -63,7 +62,6 @@ class Package:
             # self.dependencies = _Packages[self._key()].dependencies
             return self
         _Packages[self._key()] = self
-        _Load_order.append(self)
         if not self.version or "$" in self.version:
             return self
         if not self.group_id or "$" in self.group_id:
@@ -120,9 +118,3 @@ class Package:
             self.dependencies.append(p)
 
         return self
-
-
-def print_load_order():
-    print("Load order:")
-    for i, p in enumerate(_Load_order):
-        print(f"{i + 1}. {p}")
