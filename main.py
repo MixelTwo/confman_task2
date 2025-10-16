@@ -3,7 +3,7 @@ import sys
 from colorama import init
 
 from config import Config
-from package import Package
+from package import Package, print_load_order
 
 
 def main():
@@ -27,6 +27,8 @@ def main():
 
     print("Dependencies:")
     package.print()
+
+    print_load_order()
 
 
 if __name__ == "__main__":
