@@ -1,22 +1,23 @@
 import sys
 
+from colorama import init
+
 from config import Config
 from package import Package
 
 
 def main():
+    init()
     config_path = "config.json" if len(sys.argv) < 2 else sys.argv[1]
     config, err = Config.load(config_path)
     if err:
-        print("An error occurred when loading the config:")
-        print(err)
+        print(f"\033[31mAn error occurred when loading the config:\n{err}\033[00m")
         return
 
     try:
-        package = Package.load(config)
+        package = Package.load_by_config(config)
     except Exception as x:
-        print("An error occurred when loading the package:")
-        print(x)
+        print(f"\033[31mAn error occurred when loading the package:\n{x}\033[00m")
         return
 
     print("Package:", package)
@@ -25,8 +26,7 @@ def main():
         return
 
     print("Dependencies:")
-    for d in package.dependencies:
-        print(f"├─ {d}")
+    package.print()
 
 
 if __name__ == "__main__":

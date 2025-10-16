@@ -1,0 +1,8 @@
+{
+    "package_name": "io.micrometer:micrometer-observation",
+    "package_url": "./packages/",
+    "test_mode": true,
+    "version": "1.14.10",
+    "ascii_tree": false,
+    "filter": "micrometer"
+}
