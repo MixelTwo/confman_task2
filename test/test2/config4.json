@@ -1,0 +1,8 @@
+{
+    "package_name": "org.apache.commons:commons-lang3",
+    "package_url": "./packages/",
+    "test_mode": true,
+    "version": "3.12.0",
+    "ascii_tree": false,
+    "filter": ""
+}

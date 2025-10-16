@@ -1,6 +1,7 @@
 import sys
 
 from config import Config
+from package import Package
 
 
 def main():
@@ -11,8 +12,21 @@ def main():
         print(err)
         return
 
-    print("Config:")
-    print("\n".join(f"{k} = {repr(v)}" for k, v in config.to_dict().items()))
+    try:
+        package = Package.load(config)
+    except Exception as x:
+        print("An error occurred when loading the package:")
+        print(x)
+        return
+
+    print("Package:", package)
+    if not package.dependencies:
+        print("No dependencies")
+        return
+
+    print("Dependencies:")
+    for d in package.dependencies:
+        print(f"├─ {d}")
 
 
 if __name__ == "__main__":
