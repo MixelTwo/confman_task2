@@ -1,8 +1,8 @@
 {
-    "package_name": "",
-    "package_url": "",
+    "package_name": "org.apache.commons:commons-lang3",
+    "package_url": "https://repo.maven.apache.org/maven2",
     "test_mode": false,
-    "version": "",
+    "version": "3.12.0",
     "ascii_tree": false,
-    "filter": ""
+    "filter": "jupiter"
 }
